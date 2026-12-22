@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.classe.grpc";
+option java_outer_classname = "ClasseProto";
+
+service ClasseService {
+    rpc GetClasseById (ClasseRequest) returns (ClasseResponse);
+    rpc GetAllClasses (Empty) returns (ClasseListResponse);
+}
+
+message ClasseRequest {
+    string id = 1;
+}
+
+message ClasseResponse {
+    string id = 1;
+    string libelle = 2;
+    string niveau = 3;
+    string specialite = 4;
+    string departement = 5;
+}
+
+message ClasseListResponse {
+    repeated ClasseResponse classes = 1;
+}
+
+message Empty {}

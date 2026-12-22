@@ -1,0 +1,15 @@
+type Etudiant {
+    id: ID!
+    matricule: String!
+    nom: String
+    prenom: String
+    telephone: String
+    adresse: String
+    classeId: String
+}
+
+type Query {
+    etudiants: [Etudiant]
+    etudiantById(id: ID!): Etudiant
+    rechercherEtudiants(nom: String, matricule: String, classeId: String): [Etudiant]
+}
