@@ -7,24 +7,16 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Classe {
 
     @Id
-    private String id;
+    private Long id;
     private String libelle;
     private String niveau;
     private String specialite;
     private String departement;
 
-    // Constructeurs, getters et setters
     public Classe() {}
 
-    public Classe(String libelle, String niveau, String specialite, String departement) {
-        this.libelle = libelle;
-        this.niveau = niveau;
-        this.specialite = specialite;
-        this.departement = departement;
-    }
-
-    public String getId() { return id; }
-    public void setId(String id) { this.id = id; }
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
     public String getLibelle() { return libelle; }
     public void setLibelle(String libelle) { this.libelle = libelle; }
     public String getNiveau() { return niveau; }

@@ -1,5 +1,5 @@
 type Classe {
-    id: ID!
+    id: Int!
     libelle: String!
     niveau: String!
     specialite: String!
@@ -8,6 +8,6 @@ type Classe {
 
 type Query {
     classes: [Classe]
-    classeById(id: ID!): Classe
+    classeById(id: Int!): Classe
     rechercherClasses(libelle: String, niveau: String, specialite: String): [Classe]
 }

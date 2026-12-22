@@ -4,6 +4,8 @@ import com.example.msclasse.entity.Classe;
 import com.example.msclasse.repository.ClasseRepository;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/classes")
 public class ClasseRestController {
@@ -16,12 +18,15 @@ public class ClasseRestController {
 
     @PostMapping
     public Classe ajouter(@RequestBody Classe classe) {
-        classe.setId(null);
+        long nextId = repo.findTopByOrderByIdDesc()
+                .map(c -> c.getId() + 1)
+                .orElse(1L);
+        classe.setId(nextId);
         return repo.save(classe);
     }
 
     @PutMapping("/{id}")
-    public Classe modifier(@PathVariable String id, @RequestBody Classe classe) {
+    public Classe modifier(@PathVariable Long id, @RequestBody Classe classe) {
         Classe existing = repo.findById(id)
                 .orElseThrow(() -> new RuntimeException("Classe introuvable : " + id));
         existing.setLibelle(classe.getLibelle());
@@ -32,12 +37,17 @@ public class ClasseRestController {
     }
 
     @DeleteMapping("/{id}")
-    public void supprimer(@PathVariable String id) {
+    public void supprimer(@PathVariable Long id) {
         repo.deleteById(id);
     }
 
     @GetMapping
-    public java.util.List<Classe> lister() {
+    public List<Classe> lister() {
         return repo.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Classe getById(@PathVariable Long id) {
+        return repo.findById(id).orElse(null);
     }
 }

@@ -23,7 +23,7 @@ public class ClasseGraphQLController {
     }
 
     @QueryMapping
-    public Classe classeById(@Argument String id) {
+    public Classe classeById(@Argument Long id) {
         return repo.findById(id).orElse(null);
     }
 

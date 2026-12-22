@@ -10,11 +10,11 @@ service ClasseService {
 }
 
 message ClasseRequest {
-    string id = 1;
+    int64 id = 1;
 }
 
 message ClasseResponse {
-    string id = 1;
+    int64 id = 1;
     string libelle = 2;
     string niveau = 3;
     string specialite = 4;
