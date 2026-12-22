@@ -30,12 +30,12 @@ public class EtudiantGraphQLController {
     @QueryMapping
     public List<Etudiant> rechercherEtudiants(@Argument String nom,
                                               @Argument String matricule,
-                                              @Argument String classeId) {
+                                              @Argument Long classeId) {
         if (nom != null && !nom.isBlank())
             return repo.findByNomContainingIgnoreCase(nom);
         if (matricule != null && !matricule.isBlank())
             return repo.findByMatricule(matricule);
-        if (classeId != null && !classeId.isBlank())
+        if (classeId != null)
             return repo.findByClasseId(classeId);
         return repo.findAll();
     }

@@ -5,11 +5,11 @@ type Etudiant {
     prenom: String
     telephone: String
     adresse: String
-    classeId: String
+    classeId: Int
 }
 
 type Query {
     etudiants: [Etudiant]
     etudiantById(id: ID!): Etudiant
-    rechercherEtudiants(nom: String, matricule: String, classeId: String): [Etudiant]
+    rechercherEtudiants(nom: String, matricule: String, classeId: Int): [Etudiant]
 }

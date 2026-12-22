@@ -29,7 +29,7 @@ public class ClasseGrpcClient {
         stub = ClasseServiceGrpc.newBlockingStub(channel);
     }
 
-    public ClasseResponse getClasseById(String id) {
+    public ClasseResponse getClasseById(long id) {
         return stub.getClasseById(ClasseRequest.newBuilder().setId(id).build());
     }
 

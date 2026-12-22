@@ -56,7 +56,6 @@ public class EtudiantRestController {
         return repo.findById(id).orElse(null);
     }
 
-    // 🔥 Endpoint qui appelle ms-classe via gRPC
     @GetMapping("/{id}/classe")
     public Map<String, Object> getClasseDeEtudiant(@PathVariable Long id) {
         Etudiant etudiant = repo.findById(id)
@@ -65,7 +64,7 @@ public class EtudiantRestController {
         Map<String, Object> result = new HashMap<>();
         result.put("etudiant", etudiant);
 
-        if (etudiant.getClasseId() != null && !etudiant.getClasseId().isBlank()) {
+        if (etudiant.getClasseId() != null) {
             ClasseResponse classe = classeGrpcClient.getClasseById(etudiant.getClasseId());
             result.put("classe", Map.of(
                     "id", classe.getId(),

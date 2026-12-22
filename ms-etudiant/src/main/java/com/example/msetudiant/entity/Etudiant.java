@@ -18,8 +18,8 @@ public class Etudiant {
     private String telephone;
     private String adresse;
 
-    // Référence à la Classe stockée dans ms-classe (MongoDB)
-    private String classeId;
+    // Référence à Classe (MongoDB) — Long désormais
+    private Long classeId;
 
     public Etudiant() {}
 
@@ -41,6 +41,6 @@ public class Etudiant {
     public String getAdresse() { return adresse; }
     public void setAdresse(String adresse) { this.adresse = adresse; }
 
-    public String getClasseId() { return classeId; }
-    public void setClasseId(String classeId) { this.classeId = classeId; }
+    public Long getClasseId() { return classeId; }
+    public void setClasseId(Long classeId) { this.classeId = classeId; }
 }
